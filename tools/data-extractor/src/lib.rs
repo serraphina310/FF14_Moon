@@ -22,16 +22,16 @@ use ironworks::{
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-const TARGET_PATCH: &str = "7.2";
+const TARGET_PATCH: &str = "7.3";
 const TARGET_LOCALE: &str = "zh-TW";
-const DATA_VERSION: &str = "zh-tw-7.2-2026.07.22.0000.0000.2";
+const DATA_VERSION: &str = "zh-tw-7.3-2026.11.05.0000.0000.1";
 const BESTCRAFT_REPOSITORY: &str = "https://github.com/Tnze/ffxiv-best-craft";
 const BESTCRAFT_COMMIT: &str = "e2f363efb19a8a349e30f915bf4074daba5f91ed";
 const IRONWORKS_REPOSITORY: &str = "https://github.com/ackwell/ironworks";
 const IRONWORKS_COMMIT: &str = "a9b40991b80f7466c2acdfbbe288e4f524a0301a";
 const EXDSCHEMA_REPOSITORY: &str = "https://github.com/xivdev/EXDSchema";
 const EXDSCHEMA_COMMIT: &str = "468f06ee4899b492745e99e77173ea3e4cf1ea53";
-const AUDIT_JSON: &str = include_str!("../audit/patch-7.2-zh-tw.json");
+const AUDIT_JSON: &str = include_str!("../audit/patch-7.3-zh-tw.json");
 
 const JOBS: [JobDefinition; 8] = [
     JobDefinition::new("carpenter", "木工師", "木工"),
@@ -337,7 +337,7 @@ pub fn generate(options: &GenerateOptions) -> Result<()> {
         }
         let ingredient_audit = IngredientAuditReport {
             schema_version: 1,
-            status: "structural-baseline-and-in-game-fixtures-verified",
+            status: "structural-baseline-and-regression-fixtures-verified",
             game_patch: TARGET_PATCH,
             client_build: audit.client_build.clone(),
             locale: TARGET_LOCALE,
@@ -707,7 +707,7 @@ fn validate_column_layout(
         .collect::<Vec<_>>();
     ensure!(
         actual == expected,
-        "{sheet} 欄位 layout 與繁中 7.2 稽核版本不符；已中止以避免套用錯誤欄位"
+        "{sheet} 欄位 layout 與繁中 7.3 稽核版本不符；已中止以避免套用錯誤欄位"
     );
     Ok(())
 }
@@ -844,7 +844,7 @@ fn normalize(extracted: Extracted, audit: &AuditPolicy) -> Result<Normalized> {
     };
     let dynamic_manifest = DynamicManifest {
         schema_version: 1,
-        manifest_version: "zh-tw-7.2-cosmic-v1".to_owned(),
+        manifest_version: "zh-tw-7.3-cosmic-v1".to_owned(),
         data_version: DATA_VERSION.to_owned(),
         recipe_ids: dynamic_ids,
         player_level_to_recipe_level_id: audit.selected_recipe_level_by_player_level.clone(),

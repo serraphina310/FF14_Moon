@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "clientBuild": "2026.07.22.0000.0000",
+  "clientBuild": "2026.11.05.0000.0000",
   "expectedRecipeCount": 14409,
   "expectedRecipeLevelCount": 800,
   "dynamicRecipeLevelId": 690,
-  "dynamicRecipeCount": 240,
-  "dynamicRecipeIdsSha256": "3a36f28914539c8abb5194925548f8859675425996c66fa6437de6f9c5802c95",
+  "dynamicRecipeCount": 480,
+  "dynamicRecipeIdsSha256": "9d7e3f85a01c2c420318aa804e7a5f38fadeab438e283955aa5110bc79185fde",
   "dynamicNotebookByCraftType": [1496, 1497, 1498, 1499, 1500, 1501, 1502, 1503],
   "selectedRecipeLevelByPlayerLevel": {
     "10": 10,
@@ -123,12 +123,12 @@
     [105, 26], [104, 3], [105, 27]
   ],
   "ingredientAudit": {
-    "relationships": 63397,
-    "recipesWithIngredients": 12802,
-    "uniqueIngredientItems": 3241,
-    "hqCapableRelationships": 26568,
-    "recipesWithHqIngredients": 8991,
-    "eligibleCandidateRecipes": 6995,
-    "relationshipSha256": "dcb6e88802e244a38a657e366c5398d4ad2a613e4debd5e3b2e0637f841c3696"
+    "relationships": 64300,
+    "recipesWithIngredients": 13355,
+    "uniqueIngredientItems": 3291,
+    "hqCapableRelationships": 26774,
+    "recipesWithHqIngredients": 9100,
+    "eligibleCandidateRecipes": 7041,
+    "relationshipSha256": "fb956a3009c65b44bd4bd71d7874aeb43c06080aca603ef9e2521c923aef8a54"
   }
 }

@@ -9,7 +9,7 @@ use ff14_moon_data_extractor::{GenerateOptions, generate};
 struct Args {
     #[arg(long)]
     game_path: PathBuf,
-    #[arg(long, default_value = "public/data/zh-tw-7.2")]
+    #[arg(long, default_value = "public/data/zh-tw-7.3")]
     output_dir: PathBuf,
     #[arg(long)]
     ingredient_audit_output: Option<PathBuf>,
