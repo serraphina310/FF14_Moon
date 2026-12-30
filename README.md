@@ -4,8 +4,8 @@ FF14_Moon 是一個繁體中文、local-first 的 FINAL FANTASY XIV 動態配方
 配方資料、求解器、模擬器與使用者資料都在瀏覽器本機運作；執行時不依賴
 BestCraft 網站、後端服務或帳號。
 
-目前公開 MVP 鎖定繁中服 Patch 7.2 client build
-`2026.07.22.0000.0000`。它支援八種生產職業、動態 RecipeLevel 映射、
+目前公開 MVP 鎖定繁中服 Patch 7.3 client build
+`2026.11.05.0000.0000`。它支援八種生產職業、動態 RecipeLevel 映射、
 多套有效能力值方案、瀏覽器 Worker／WASM 求解、同版本模擬驗證、繁中巨集、
 輕量歷史與版本化 localStorage。
 
@@ -36,12 +36,12 @@ npm run build
 
 ## 配方資料
 
-部署版只讀取 `public/data/zh-tw-7.2` 的版本化靜態資料，不在 runtime
+部署版只讀取 `public/data/zh-tw-7.3` 的版本化靜態資料，不在 runtime
 連線取得 BestCraft 資料。重新產生資料需要使用者依法安裝、且版本完全相符的
 繁中 FFXIV client：
 
 ```text
-npm run data:generate -- "<FFXIV 安裝目錄>"
+npm run data:generate -- --game-path "<FFXIV 安裝目錄>" --generator-revision <擷取器提交完整雜湊> --generated-at <UTC時間>
 ```
 
 產生器會拒絕錯誤的 client build、資料表版型或不明確的動態等級映射。資料來源、

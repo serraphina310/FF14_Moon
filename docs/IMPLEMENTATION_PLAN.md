@@ -3,6 +3,14 @@
 Status: approved on 2026-08-03. Phase status must reflect repository evidence,
 not intention.
 
+## Patch 7.3 update
+
+The current baseline supersedes the historical 7.2 milestones below. The
+version-pinned extractor verified 480 synced recipes and all 91 level mappings.
+Chrome covered the original technical gate, a newly available recipe and a
+simulated 7.2 saved document. Prior solutions remained visible and stale.
+No storage schema change or deployment was required.
+
 ## Phase 0 - Governance and locked specification
 
 Status: complete

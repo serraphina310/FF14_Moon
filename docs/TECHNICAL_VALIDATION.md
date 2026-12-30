@@ -1,6 +1,12 @@
 # Browser Technical Validation
 
-Status: passed on 2026-08-03.
+Patch 7.3 passed the browser gate on 2026-12-31 with client build
+`2026.11.05.0000.0000` and manifest `zh-tw-7.3-cosmic-v1`. In addition to
+36173, Chrome solved and re-simulated new Recipe 36950 (統一規格的玻璃纖維)
+at Lv.79 with difficulty 666 and quality 1350. The solver and simulator
+revisions below were retained.
+
+## Original validation on 2026-08-03
 
 ## Version boundary
 

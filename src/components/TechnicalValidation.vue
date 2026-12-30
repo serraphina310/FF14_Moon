@@ -27,7 +27,7 @@ const failure = ref<SolverFailure>()
 
 async function runValidation(): Promise<void> {
   phase.value = 'loading'
-  status.value = '正在從本站載入繁中 7.2 配方資料…'
+  status.value = '正在從本站載入繁中 7.3 配方資料…'
   result.value = undefined
   macro.value = undefined
   failure.value = undefined

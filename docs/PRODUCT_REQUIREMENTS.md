@@ -2,8 +2,8 @@
 
 Status: public MVP, HQ ingredient calculator, stable query history, retained
 list, and shared per-job level implemented and locally verified on 2026-08-04
-Public data baseline: Traditional Chinese service Patch 7.2, client build
-`2026.07.22.0000.0000`
+Public data baseline: Traditional Chinese service Patch 7.3, client build
+`2026.11.05.0000.0000`
 Interface language: Traditional Chinese
 
 ## Product Goal
@@ -76,7 +76,7 @@ IDs, recipe records, active attribute profile, and profile collection.
 - The current level remains editable while the profile panel is collapsed and
   is mirrored in the dynamic-recipe detail view.
 - The verified MVP input range is integer Lv.10 through Lv.100.
-- Only Patch 7.2 Cosmic Exploration A-rank-and-below recipes present in the
+- Only Patch 7.3 Cosmic Exploration A-rank-and-below recipes present in the
   audited manifest expose this input.
 - Every supported player level maps to one complete, audited RecipeLevel row.
 - Mapping replaces the full RecipeLevel payload before recipe factors are
@@ -176,7 +176,7 @@ Macro rules:
 - each section can be copied by clicking its content or its independent copy
   button, and the same section can be copied repeatedly;
 - MVP has no combined "copy all" action;
-- Patch 7.2 non-solver Cosmic duty actions are displayed with their audited
+- Patch 7.3 non-solver Cosmic duty actions are displayed with their audited
   charge limit and are not fabricated into a macro; a future synthesis-state
   action requires a separately verified executable command before support;
 - simulator-only or alias actions require a verified executable equivalent.
@@ -300,4 +300,4 @@ Automated and/or browser acceptance must cover:
 - accounts, cloud sync, backend services, and social sharing;
 - automatic online data updates;
 - multiple same-level solution versions;
-- generic dynamic-recipe mechanisms outside the audited Patch 7.2 scope.
+- generic dynamic-recipe mechanisms outside the audited Patch 7.3 scope.

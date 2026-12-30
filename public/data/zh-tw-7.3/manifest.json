@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "zh-tw-7.2-2026.07.22.0000.0000.2",
-  "gamePatch": "7.2",
-  "clientBuild": "2026.07.22.0000.0000",
+  "dataVersion": "zh-tw-7.3-2026.11.05.0000.0000.1",
+  "gamePatch": "7.3",
+  "clientBuild": "2026.11.05.0000.0000",
   "locale": "zh-TW",
-  "generatedAt": "2026-08-04T01:29:17+08:00",
+  "generatedAt": "2026-12-30T15:59:58Z",
   "extractionTool": {
     "repository": "FF14_Moon",
-    "commit": "78c72db3d207f02a74d2c17f0f1b02711b458410"
+    "commit": "d8787eb15f9b3a769070259d19ac2090da0861cf"
   },
   "sources": [
     {
@@ -27,13 +27,13 @@
     }
   ],
   "dependencyLockSha256": "9392423a2971d8fca447b3828624d7bce08f600972bd76279becf95fe5cb152d",
-  "auditPolicySha256": "769efe0c09c0f1858761fd3645b1f6718bc6d669396467674591c02ae4782d75",
+  "auditPolicySha256": "1f793107ee92cadbf0db248eda1b44817f5277e34a33b851f2a01c45cd3ce8ef",
   "recordCounts": {
     "recipes": 14409,
     "recipeLevels": 800,
-    "dynamicRecipes": 240,
-    "ingredientRecipes": 8991,
-    "hqIngredientRelationships": 26568,
+    "dynamicRecipes": 480,
+    "ingredientRecipes": 9100,
+    "hqIngredientRelationships": 26774,
     "wksRecipeGroups": 778,
     "wksTodos": 1113,
     "wksUnits": 1073
@@ -41,8 +41,8 @@
   "assets": [
     {
       "file": "recipes.json",
-      "sha256": "80e811c646e4a562aa61a626f7cff33a1db43f7ebf81b5220c2576fd789e8dca",
-      "bytes": 5389292
+      "sha256": "9056e3e057a3f2b6d98b31b8970feedcb36981a2fdfc3188dc026d08fc0c893b",
+      "bytes": 5424826
     },
     {
       "file": "recipe-levels.json",
@@ -51,13 +51,13 @@
     },
     {
       "file": "dynamic-recipes.json",
-      "sha256": "60f5a7104fca0d664311997304a3b31cd0ba124020a76b2b25957e6845896186",
-      "bytes": 2372
+      "sha256": "e850a42c14b399f59061dd84dc35896eac84b777d800dc654e8864a598e06476",
+      "bytes": 3812
     },
     {
       "file": "ingredients.json",
-      "sha256": "f7c61fdff3f045d99c3857b23106b60326ec57edc01bf5b57769e323f701059d",
-      "bytes": 2271529
+      "sha256": "1bbe52c2328e0d8f17225e42a9e3f8d9c17581ff05576329533baa79d93211f9",
+      "bytes": 2291416
     }
   ],
   "fixtures": [

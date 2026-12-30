@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { currentVersions } from '../../src/domain/versions'
 import { formatMacro } from '../../src/macro/format'
 import {
   adoptSolution,
@@ -214,6 +215,11 @@ describe('profiles, fingerprints, and solution replacement', () => {
     const freshnessFingerprint = buildSolutionFreshnessFingerprint(input)
     const solution = makeSolution(fingerprint, profileA)
     expect(isSolutionStale(solution, freshnessFingerprint)).toBe(false)
+    const previous = {
+      ...solution,
+      versions: { ...solution.versions, data: 'zh-tw-7.2-2026.07.22.0000.0000.2' },
+    }
+    expect(isSolutionStale(previous, freshnessFingerprint)).toBe(true)
 
     const edited = updateProfile(
       state,
@@ -380,10 +386,6 @@ function makeSolution(fingerprint: string, profile: ReturnType<typeof createProf
     response,
     macro: formatMacro(response.actions),
     solvedAt: now,
-    versions: {
-      app: '0.0.0',
-      data: 'zh-tw-7.2-2026.07.22.0000.0000.2',
-      solver: 'raphael-v0.25.3-9ec209b4',
-    },
+    versions: currentVersions(),
   }
 }

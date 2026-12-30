@@ -2,6 +2,25 @@ import { expect, test } from '@playwright/test'
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
+test('solves a new Patch 7.3 synced recipe and replays it in WASM', async ({ page }) => {
+  await page.goto('/')
+  await page.getByTestId('job-level-summary').fill('79')
+  await page.getByTestId('job-level-summary').press('Tab')
+  await page.getByLabel('配裝名稱').fill('7.3 驗證')
+  await page.getByLabel('作業精度').fill('1555')
+  await page.getByLabel('加工精度').fill('1534')
+  await page.getByLabel('CP').fill('421')
+  await page.getByTestId('save-profile').click()
+  await page.getByTestId('recipe-search').fill('統一規格的玻璃纖維')
+  await page.locator('.search-results button', { hasText: 'ID 36950' }).click()
+  await expect(page.getByTestId('recipe-level')).toHaveValue('79')
+  await expect(page.getByText('666', { exact: true })).toBeVisible()
+  await expect(page.getByText('1350', { exact: true })).toBeVisible()
+  await page.getByTestId('solve-recipe').click()
+  await expect(page.getByTestId('solve-status')).toHaveText('求解與同版本模擬驗證完成。')
+  await expect(page.getByTestId('solution-result')).toContainText('製作完成')
+})
+
 test('keeps stable query history, batch-retains recipes, and shares one job level', async ({ page }) => {
   await page.goto('/')
 
@@ -238,6 +257,20 @@ test('persists a solved dynamic recipe and keeps its gearset when the job level 
   })
   await expect(page.getByTestId('solution-result')).toContainText('可靠／最壞狀況')
   await expect(page.getByText(/此解答未使用可靠／最壞狀況模式/)).toHaveCount(0)
+
+  // Replay a schema 4 document saved before the data upgrade.
+  await page.evaluate(() => {
+    const key = 'ff14-moon:workbench'
+    const saved = localStorage.getItem(key)!
+    localStorage.setItem(key, saved.replaceAll(
+      'zh-tw-7.3-2026.11.05.0000.0000.1', 'zh-tw-7.2-2026.07.22.0000.0000.2',
+    ))
+  })
+  await page.reload()
+  await expect(page.getByTestId('solution-result')).toContainText('Lv.79 解答')
+  await expect(page.getByTestId('solution-result')).toContainText('解答未更新')
+  await expect(page.getByTestId('solution-history')).toContainText('Lv.80')
+  await expect(page.getByTestId('profile-select').locator('option:checked')).toHaveText('遊戲畫面')
 
   await page.getByRole('button', { name: /裁衣/ }).click()
   await expect(page.locator('.saved-recipes > li')).toHaveCount(0)

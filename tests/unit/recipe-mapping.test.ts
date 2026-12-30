@@ -13,7 +13,7 @@ import type { RecipeLevelInput } from '../../src/solver/types'
 
 const readAsset = <T>(file: string): T =>
   JSON.parse(
-    readFileSync(new URL(`../../public/data/zh-tw-7.2/${file}`, import.meta.url), 'utf8'),
+    readFileSync(new URL(`../../public/data/zh-tw-7.3/${file}`, import.meta.url), 'utf8'),
   ) as T
 
 const recipes = readAsset<RecipeRecord[]>('recipes.json')

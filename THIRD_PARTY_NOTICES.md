@@ -42,11 +42,11 @@ are added.
 - Project: raphael-rs
 - Source: <https://github.com/KonaeAkira/raphael-rs>
 - License: Apache License 2.0
-- Runtime version selected for Patch 7.2 compatibility: v0.25.3
+- Runtime version retained for Patch 7.3: v0.25.3
 - Pinned dependency commit: `9ec209b40f9962df51d60f17a11301c771dc17d9`
 - Separately inspected current commit: `411168605989d573d89f2d71c01acac9f099e55a`
 - Current reference use: `raphael-data-updater/src/stellar_mission.rs` establishes
-  that only Stellar Steady Hand is a synthesis-state charge; Patch 7.2 Action
+  that only Stellar Steady Hand is a synthesis-state charge; Patch 7.3 Action
   `41269` (`奇蹟之材`) is retained as a non-solver mission action.
 - Use: `raphael-solver` and `raphael-sim` are source dependencies of the
   browser WASM core, pinned by immutable Git revision in
@@ -57,7 +57,7 @@ are added.
 
 - Crate: `ffxiv-crafting`
 - Source: <https://github.com/Tnze/ffxiv-crafting>
-- Version selected for the Traditional Chinese Patch 7.2 baseline: 7.2.0
+- Version retained for the Traditional Chinese Patch 7.3 baseline: 7.2.0
 - License: MIT
 - Use: exact-version Rust dependency providing Craft actions, Recipe,
   RecipeLevel, Status construction, and deterministic simulation semantics in
@@ -89,7 +89,7 @@ are added.
 
 The deployed site includes Traditional Chinese names, action translations,
 identifiers, recipe values, and crafting coefficients extracted from the
-version-pinned Patch 7.2 Traditional Chinese client. It does not ship Square
+version-pinned Patch 7.3 Traditional Chinese client. It does not ship Square
 Enix icons, logos, fonts, screenshots, audio, or video. These categories and
 their source are also recorded in `docs/DATA_PROVENANCE.md`.
 

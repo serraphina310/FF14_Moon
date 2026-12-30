@@ -1,6 +1,6 @@
 import type { RecipeLevelInput } from '../solver/types'
 
-const DATA_ROOT = `${import.meta.env.BASE_URL}data/zh-tw-7.2`
+const DATA_ROOT = `${import.meta.env.BASE_URL}data/zh-tw-7.3`
 
 export type CraftJob =
   | 'carpenter'

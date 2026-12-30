@@ -4,13 +4,13 @@ Status: structural baseline and both in-game initial-quality fixtures are
 verified. The data-and-formula provenance audit is complete.
 
 The audit remains build-time enforced. Data version
-`zh-tw-7.2-2026.07.22.0000.0000.2` now ships the approved normalized ingredient
+`zh-tw-7.3-2026.11.05.0000.0000.1` now ships the approved normalized ingredient
 asset for local runtime calculation while retaining manual initial-quality
 entry as a fallback.
 
 ## Audited source mapping
 
-- Client build: `2026.07.22.0000.0000`.
+- Client build: `2026.11.05.0000.0000`.
 - BestCraft reference commit: `e2f363efb19a8a349e30f915bf4074daba5f91ed`.
 - EXDSchema reference commit: `468f06ee4899b492745e99e77173ea3e4cf1ea53`.
 - Recipe material slots: eight Item/amount pairs at Ironworks field indexes
@@ -20,7 +20,7 @@ entry as a fallback.
 - Item HQ eligibility: Ironworks Item field index `27`, exposed by BestCraft as
   `Item.can_be_hq`.
 - The complete Recipe and Item EXH column signatures are pinned in
-  `tools/data-extractor/audit/patch-7.2-zh-tw.json`. A mismatch is a hard error.
+  `tools/data-extractor/audit/patch-7.3-zh-tw.json`. A mismatch is a hard error.
 
 The relationship fingerprint serializes every non-empty material slot in
 Recipe ID and slot order with its Recipe ID, slot, Item ID, Traditional Chinese
@@ -28,18 +28,19 @@ name, amount, Item level, and HQ eligibility.
 
 ## Structural baseline
 
-- material relationships: 63,397;
-- recipes with at least one material: 12,802;
-- unique material Items: 3,241;
-- HQ-capable material relationships: 26,568;
-- recipes with at least one HQ-capable material: 8,991;
-- recipes eligible for an ordinary mixed-HQ fixture: 6,995;
+- material relationships: 64,300;
+- recipes with at least one material: 13,355;
+- unique material Items: 3,291;
+- HQ-capable material relationships: 26,774;
+- recipes with at least one HQ-capable material: 9,100;
+- recipes eligible for an ordinary mixed-HQ fixture: 7,041;
 - relationship SHA-256:
-  `dcb6e88802e244a38a657e366c5398d4ad2a613e4debd5e3b2e0637f841c3696`.
+  `fb956a3009c65b44bd4bd71d7874aeb43c06080aca603ef9e2521c923aef8a54`.
 
-Regeneration also reproduced the existing `recipes.json`,
-`recipe-levels.json`, and `dynamic-recipes.json` checksums exactly. The audit
-does not change current runtime recipe data.
+All 800 RecipeLevel rows match Patch 7.2. Existing HQ slots, item IDs, amounts
+and item levels are unchanged. Item 12894 was renamed from 犛牛奶油 to 酸奶油
+in 15 recipes. The fixtures below are historical game observations used for
+regression testing, without a new in-game capture for Patch 7.3.
 
 ## Audited calculation
 

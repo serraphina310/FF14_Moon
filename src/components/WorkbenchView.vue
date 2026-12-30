@@ -692,7 +692,7 @@ function formatTime(value?: string): string {
   <div class="workbench-shell">
     <header class="app-header">
       <div>
-        <p class="eyebrow">繁中服 Patch 7.2 · local-first</p>
+        <p class="eyebrow">繁中服 Patch 7.3 · local-first</p>
         <h1>FF14 月面工程小工具</h1>
         <p>動態配方工作台</p>
       </div>
@@ -894,7 +894,7 @@ function formatTime(value?: string): string {
 
           <p v-if="selectedRecipe.cosmicDutyAction" class="alert info" data-testid="cosmic-action">
             宇宙任務動作「{{ selectedRecipe.cosmicDutyAction.name }}」最多可用
-            {{ selectedRecipe.cosmicDutyAction.maxCharges }} 次。Patch 7.2 稽核確認它不改變 Raphael
+            {{ selectedRecipe.cosmicDutyAction.maxCharges }} 次。Patch 7.3 稽核確認它不改變 Raphael
             合成狀態，因此僅記錄限制，不會自動加入巨集。
           </p>
 

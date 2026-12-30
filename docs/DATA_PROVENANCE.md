@@ -1,20 +1,20 @@
 # Data Provenance and Build Policy
 
-Status: Patch 7.2 dataset and HQ ingredient asset generated and
-fixture-verified on 2026-08-04.
+Status: Patch 7.3 dataset and HQ ingredient asset generated and
+fixture-verified on 2026-12-30.
 
 ## Production Source
 
-The Patch 7.2 production recipe package must be generated from the legally
+The Patch 7.3 production recipe package must be generated from the legally
 installed Traditional Chinese FINAL FANTASY XIV client build
-`2026.07.22.0000.0000` using a documented and reviewable extraction toolchain.
+`2026.11.05.0000.0000` using a documented and reviewable extraction toolchain.
 
 BestCraft's upstream `src-data` implementation is the primary reference. It
 reads game Excel sheets through Ironworks and can extract Recipe,
 RecipeLevelTable, Item, CraftType, CollectablesShopRefine, WKSMissionRecipe,
 WKSMissionToDo, and WKSMissionUnit data.
 
-The Patch 7.2 audit found that current BestCraft field indexes are not directly
+The original Patch 7.2 audit found that current BestCraft field indexes are not directly
 compatible with this client: `WKSMissionRecipe` has five columns and no sixth
 `is_expert` column, while `WKSMissionUnit` relations occupy different raw
 indexes. FF14_Moon therefore validates the complete EXH column signatures and
@@ -71,8 +71,8 @@ Ship only fields required by the workbench:
 - explicit player-level-to-complete-RecipeLevel mapping.
 
 HQ ingredient relationships are shipped in data version
-`zh-tw-7.2-2026.07.22.0000.0000.2`. The runtime asset contains only the 26,568
-HQ-capable relationships across 8,991 recipes and the fields needed by the
+`zh-tw-7.3-2026.11.05.0000.0000.1`. The runtime asset contains only the 26,774
+HQ-capable relationships across 9,100 recipes and the fields needed by the
 calculator: recipe and slot identity, Item identity and Traditional Chinese
 name, required amount, and Item level. Its checksum and counts are recorded in
 the package manifest. The structural baseline, full Recipe and Item EXH
@@ -81,7 +81,7 @@ in-game fixtures remain recorded in `docs/HQ_INGREDIENT_AUDIT.md`.
 
 Do not ship internal source fields merely because they are available.
 
-For this Patch 7.2 dataset, Action `41269` is localized as `奇蹟之材`. It is a
+For this Patch 7.3 dataset, Action `41269` is localized as `奇蹟之材`. It is a
 mission action with a recipe-specific charge limit, but it is not a Raphael
 synthesis-state input. The normalized record preserves its ID, name, kind, and
 limit with `solverInput: false`. Recipe `36173` and Recipe `36178` both have no
@@ -134,11 +134,11 @@ sorting arbitrary candidates.
 - required in-game result: difficulty 1060, quality 2250, durability 40.
 - Cosmic mission action: none.
 
-## Patch 7.2 Audit Summary
+## Patch 7.3 Audit Summary
 
 - Recipe rows: 14,409;
 - RecipeLevel rows: 800;
-- explicitly supported dynamic recipes: 240, thirty per crafting job;
+- explicitly supported dynamic recipes: 480, sixty per crafting job;
 - dynamic notebook IDs: 1496 through 1503, paired one-to-one with CraftType 0
   through 7;
 - dynamic original RecipeLevel: 690;
@@ -147,7 +147,7 @@ sorting arbitrary candidates.
 - Lv.100 selected RecipeLevel: 690.
 
 The checked-in audit policy records the complete level selections and a SHA-256
-fingerprint of the ordered 240-recipe membership. Generation fails if either
+fingerprint of the ordered 480-recipe membership. Generation fails if either
 the membership, canonical lowest-ID convention, fixture payload, or source row
 counts change.
 
@@ -158,6 +158,6 @@ release change that regenerates data, reviews changed mappings, runs mapping and
 browser fixtures, updates notices, increments the data version, and publishes a
 matching corresponding-source build.
 
-If the pinned Patch 7.2 zh-TW client build or a compatible extraction
+If the pinned Patch 7.3 zh-TW client build or a compatible extraction
 environment cannot be read, data generation is blocked. Stop and report the
 exact missing input; do not weaken this policy without a new user decision.

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { DATA_VERSION } from '../../src/domain/versions'
 
 interface AssetEntry {
   file: string
@@ -58,12 +59,12 @@ interface IngredientData {
 }
 
 const dataDirectory = fileURLToPath(
-  new URL('../../public/data/zh-tw-7.2/', import.meta.url),
+  new URL('../../public/data/zh-tw-7.3/', import.meta.url),
 )
 const readAsset = (file: string) =>
   readFileSync(new URL(file, `file:///${dataDirectory.replaceAll('\\', '/')}/`))
 
-describe('Patch 7.2 zh-TW generated assets', () => {
+describe('Patch 7.3 zh-TW generated assets', () => {
   const manifest = JSON.parse(readAsset('manifest.json').toString()) as Manifest
 
   it('matches every recorded asset checksum', () => {
@@ -75,14 +76,15 @@ describe('Patch 7.2 zh-TW generated assets', () => {
   })
 
   it('keeps the audited counts and fixtures', () => {
-    expect(manifest.clientBuild).toBe('2026.07.22.0000.0000')
+    expect(manifest.clientBuild).toBe('2026.11.05.0000.0000')
     expect(manifest.recordCounts).toMatchObject({
       recipes: 14_409,
       recipeLevels: 800,
-      dynamicRecipes: 240,
-      ingredientRecipes: 8_991,
-      hqIngredientRelationships: 26_568,
+      dynamicRecipes: 480,
+      ingredientRecipes: 9_100,
+      hqIngredientRelationships: 26_774,
     })
+    expect(manifest.dataVersion).toBe(DATA_VERSION)
     expect(manifest.fixtures.every((fixture) => fixture.passed)).toBe(true)
   })
 
